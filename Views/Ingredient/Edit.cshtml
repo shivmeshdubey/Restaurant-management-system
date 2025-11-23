@@ -1,0 +1,26 @@
+﻿@using TequilasRestaurant.Models
+@model Ingredient
+@{
+    ViewData["Title"] = $"Edit Ingredient";
+}
+<h1>Edit Ingredient</h1>
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="IngredientId" />
+            <div class="form-group mb-3">
+                <label asp-for="Name" class="control-label mb-2"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger mb-2"></span>
+            </div>
+            <button type="submit" value="Save" class="btn btn-primary m2-3">
+                <i class="fa-solid fa-floppy-disk"></i>
+                Update
+            </button>
+            <a asp-action="Index" class="btn btn-secondary m2-3">
+                <i class="fa-solid fa-arrow-left"></i>
+                back
+            </a>
+        </form>
+    </div>
+</div>

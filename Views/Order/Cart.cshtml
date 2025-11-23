@@ -1,0 +1,49 @@
+﻿@using TequilasRestaurant.Models;
+@model ﻿ OrderViewModel
+@{
+    ViewData["Title"] = "Cart";
+}
+<h1>My Cart</h1>
+
+<form asp-action="PlaceOrder" method="post">
+    @if (Model.OrderItems.Count == 0)
+{
+    <p>Your cart is empty.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Total</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.OrderItems)
+            {
+                <tr>
+                    <td>@item.ProductName</td>
+                    <td>@item.Quantity</td>
+                    <td>@item.Price.ToString("C")</td>
+                    <td></td>
+                </tr>
+                
+            }
+            <tr>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td class="bg-primary bg-gradient text-white fw-bold">@Model.TotalAmount.ToString("C")</td>
+             </tr>
+        </tbody>
+    </table>
+     <div class="form-group">
+        <input type="submit" value="Place Order" class="btn btn-primary" />
+    </div>
+   
+}
+</form>

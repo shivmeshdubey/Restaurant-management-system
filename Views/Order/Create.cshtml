@@ -1,0 +1,28 @@
+﻿@using TequilasRestaurant.Models;
+@model TequilasRestaurant.Models.OrderViewModel
+@{
+    ViewData["Title"] = "Create Order";
+}
+<h2>Create Order</h2>
+<div class="row">
+   @foreach(Product item in Model.Products){
+        <div class="col-md-4">
+            <form asp-action="AddItem" method="post">
+                <div class="card mb-3" style="width:18rem;">
+                    <img src="@Url.Content("~/images/" + item?.ImageUrl)" class="card-img-top fixed-image-height" alt="@item.Description" />
+                    <div class="card-body">
+                        @item.Name - @item.Price.ToString("C")
+                        <input type="hidden" value="@item.productId" name="prodId" />
+                        <input type="number" name="prodQty" class="form-control mb-3" />
+                        <button class="btn btn-primary ms-3" type="submit">
+                            <i class="fa-solid fa-plus"></i>
+                             Add
+                        </button>
+                    </div>
+                </div>
+            </form>
+           
+
+        </div>
+   }
+</div>

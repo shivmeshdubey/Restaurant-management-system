@@ -1,0 +1,15 @@
+﻿@using TequilasRestaurant.Models;
+@model Ingredient
+
+@{
+    ViewBag.Title = $"Delete {Model.Name} Ingredient";
+}
+<h3>Are you sure to delete this Item?..</h3>
+
+<div>
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="IngredientId" />
+        <input type="submit" value="Delete" class="btn btn-danger" />
+        <a asp-action="Index" class="btn btn-secondary ms-2">Back To List</a>
+    </form>
+</div>

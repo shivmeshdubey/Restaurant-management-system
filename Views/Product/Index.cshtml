@@ -1,0 +1,72 @@
+﻿@using TequilasRestaurant.Models
+@model IEnumerable<Product>
+@{
+    ViewData["Title"] = "List of Restaurant Products";
+}
+@{
+    bool isAdmin = User.IsInRole("Admin");
+}
+
+<h1>Products menu</h1>
+@if(isAdmin){
+    <a asp-action="AddEdit" class="btn btn-primary mb-3">
+        <i class="fa-solid fa-plus"></i>
+        Create
+    </a>
+}
+
+@functions{
+    public string GetDeleteModelId(Product item)
+    {
+        return "#deleteModal" + item.productId;
+    }
+    public string GetModelId(Product item)
+    {
+        return "deleteModal" + item.productId;
+    }
+
+}
+
+<div class="row">
+    @foreach(Product item in Model ){
+        <div class="col-md-4"> @item.Name
+            <form asp-action="Delete" asp_controller="Product" method="post">
+                <input type="hidden" name="id" value="@item.productId" />
+               <div class="card" style="width: 18rem;">
+                    <img src="@Url.Content("~/images/" + item?.ImageUrl)" class="card-img-top fixed-image-height" alt="@item.Description" />
+                    <div class="card-body">
+                        <h5 class="card-title">@item.Name</h5>
+                        <p class="card-text">@item.Description</p>
+                        <p class="card-text">Price: @item.Price.ToString("C")</p>
+                        <p class="card-text">Ingredients: Quantity in stock : @item.Stock</p>
+                        @if(isAdmin){
+                            <a asp-controller="Product" asp-action="AddEdit" asp-route-id="@item.productId" class="btn btn-info">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                                Edit
+                            </a>
+                            <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="@GetDeleteModelId   (item)">
+                                <i class="fa-solid fa-trash"></i>
+                                Delete
+                            </button>
+                        }
+                        <!-- Modal -->
+                        <div class="modal fade" id="@GetModelId(item)" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h1 class="modal-title fs-5" id="exampleModalLabel">Are you sure want to delete        @item.Name ?...</h1>
+                                       <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                        <button type="submit" class="btn btn-danger">Delete</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+               </div>
+            </form>
+        </div>
+    }
+</div>

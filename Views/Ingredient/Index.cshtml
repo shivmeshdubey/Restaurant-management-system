@@ -1,0 +1,39 @@
+﻿@using TequilasRestaurant.Models
+@model IEnumerable<Ingredient>
+@{
+    ViewData["Title"] = "List of Restaurant Ingredients";
+}
+<h1>Ingredients</h1>
+<a asp-action="Create" class="btn btn-primary mb-3">
+    <i class="fa-solid fa-plus"></i>
+     Create
+</a>
+<table id="productTable" class="table table-striped">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model=>model.Name)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(Ingredient item in Model){
+            <tr data-id="@item.IngredientId" style="cursor: pointer;">
+                <td>
+                    @Html.DisplayFor(modelItem=>item.Name)
+                </td>
+                <td class="text-center">
+                    <a asp-action="Delete" asp-route-id="@item.IngredientId" class="btn btn-danger" title="Delete">
+                        <i class="fas fa-trash-alt"></i> 
+                    </a>
+                    <a asp-action="Edit" asp-route-id="@item.IngredientId" class="btn btn-secondary" title="Edit">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </a>
+                </td>
+            </tr>
+        }
+
+    </tbody>
+</table>
+<script src="~/js/site.js" asp-append-version="true"></script>
